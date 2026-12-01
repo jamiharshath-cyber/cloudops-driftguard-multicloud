@@ -1,0 +1,233 @@
+{
+  "snapshot_name": "synthetic-multi-cloud-demo",
+  "resources": [
+    {
+      "resource_id": "aws-vpc-prod",
+      "cloud": "aws",
+      "resource_type": "vpc",
+      "desired": {
+        "tags": {
+          "Environment": "prod",
+          "Owner": "platform"
+        }
+      },
+      "observed": {
+        "tags": {
+          "Environment": "prod",
+          "Owner": "platform"
+        }
+      }
+    },
+    {
+      "resource_id": "aws-s3-audit",
+      "cloud": "aws",
+      "resource_type": "s3_bucket",
+      "desired": {
+        "tags": {
+          "Environment": "prod",
+          "Owner": "security"
+        },
+        "encryption_enabled": true,
+        "public_access": false
+      },
+      "observed": {
+        "tags": {
+          "Environment": "prod",
+          "Owner": "unknown"
+        },
+        "encryption_enabled": true,
+        "public_access": false
+      }
+    },
+    {
+      "resource_id": "aws-s3-backup",
+      "cloud": "aws",
+      "resource_type": "s3_bucket",
+      "desired": {
+        "encryption_enabled": true,
+        "public_access": false
+      },
+      "observed": {
+        "encryption_enabled": true,
+        "public_access": false
+      }
+    },
+    {
+      "resource_id": "aws-sg-admin",
+      "cloud": "aws",
+      "resource_type": "security_group",
+      "desired": {
+        "ingress_cidr": "203.0.113.10/32"
+      },
+      "observed": {
+        "ingress_cidr": "0.0.0.0/0"
+      }
+    },
+    {
+      "resource_id": "aws-ec2-api-01",
+      "cloud": "aws",
+      "resource_type": "ec2_instance",
+      "desired": {
+        "instance_type": "t3.medium",
+        "monitoring_enabled": true
+      },
+      "observed": {
+        "instance_type": "t3.large",
+        "monitoring_enabled": true
+      }
+    },
+    {
+      "resource_id": "aws-rds-orders",
+      "cloud": "aws",
+      "resource_type": "rds_instance",
+      "desired": {
+        "backup_retention_days": 7,
+        "encryption_enabled": true
+      },
+      "observed": {
+        "backup_retention_days": 0,
+        "encryption_enabled": true
+      }
+    },
+    {
+      "resource_id": "aws-eks-prod",
+      "cloud": "aws",
+      "resource_type": "eks_cluster",
+      "desired": {
+        "tags": {
+          "Environment": "prod",
+          "Owner": "platform"
+        }
+      },
+      "observed": {
+        "tags": {
+          "Environment": "prod",
+          "Owner": "platform"
+        }
+      }
+    },
+    {
+      "resource_id": "aws-s3-uploads",
+      "cloud": "aws",
+      "resource_type": "s3_bucket",
+      "desired": {
+        "public_access": false,
+        "encryption_enabled": true
+      },
+      "observed": {
+        "public_access": false,
+        "encryption_enabled": true
+      }
+    },
+    {
+      "resource_id": "azure-rg-prod",
+      "cloud": "azure",
+      "resource_type": "resource_group",
+      "desired": {
+        "tags": {
+          "Environment": "prod",
+          "Owner": "platform"
+        }
+      },
+      "observed": {
+        "tags": {
+          "Environment": "prod",
+          "Owner": "unassigned"
+        }
+      }
+    },
+    {
+      "resource_id": "azure-storage-claims",
+      "cloud": "azure",
+      "resource_type": "storage_account",
+      "desired": {
+        "public_network_access": false,
+        "encryption_enabled": true
+      },
+      "observed": {
+        "public_network_access": true,
+        "encryption_enabled": true
+      }
+    },
+    {
+      "resource_id": "azure-keyvault-prod",
+      "cloud": "azure",
+      "resource_type": "key_vault",
+      "desired": {
+        "purge_protection_enabled": true
+      },
+      "observed": {
+        "purge_protection_enabled": false
+      }
+    },
+    {
+      "resource_id": "azure-vnet-prod",
+      "cloud": "azure",
+      "resource_type": "virtual_network",
+      "desired": {
+        "tags": {
+          "Environment": "prod"
+        }
+      },
+      "observed": {
+        "tags": {
+          "Environment": "prod"
+        }
+      }
+    },
+    {
+      "resource_id": "azure-aks-app",
+      "cloud": "azure",
+      "resource_type": "aks_cluster",
+      "desired": {
+        "tags": {
+          "Environment": "prod",
+          "Owner": "platform"
+        }
+      },
+      "observed": {
+        "tags": {
+          "Environment": "prod",
+          "Owner": "legacy"
+        }
+      }
+    },
+    {
+      "resource_id": "aws-ec2-batch",
+      "cloud": "aws",
+      "resource_type": "ec2_instance",
+      "desired": {
+        "instance_type": "t3.small",
+        "monitoring_enabled": true
+      },
+      "observed": {
+        "instance_type": "t3.small",
+        "monitoring_enabled": true
+      }
+    },
+    {
+      "resource_id": "azure-vm-ops",
+      "cloud": "azure",
+      "resource_type": "virtual_machine",
+      "desired": {
+        "monitoring_enabled": true
+      },
+      "observed": {
+        "monitoring_enabled": true
+      }
+    },
+    {
+      "resource_id": "aws-rds-reporting",
+      "cloud": "aws",
+      "resource_type": "rds_instance",
+      "desired": {
+        "backup_retention_days": 7,
+        "encryption_enabled": true
+      },
+      "observed": {
+        "backup_retention_days": 7,
+        "encryption_enabled": true
+      }
+    }
+  ]
+}

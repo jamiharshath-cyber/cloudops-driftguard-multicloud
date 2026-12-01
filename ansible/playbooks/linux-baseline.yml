@@ -1,0 +1,38 @@
+---
+- name: Apply a conservative Linux operations baseline
+  hosts: linux_targets
+  become: true
+  serial: 1
+  vars:
+    chrony_service_name: "{{ 'chrony' if ansible_os_family == 'Debian' else 'chronyd' }}"
+    ssh_service_name: "{{ 'ssh' if ansible_os_family == 'Debian' else 'sshd' }}"
+  tasks:
+    - name: Ensure Chrony is installed
+      ansible.builtin.package:
+        name: chrony
+        state: present
+
+    - name: Ensure Chrony is enabled and running
+      ansible.builtin.service:
+        name: "{{ chrony_service_name }}"
+        state: started
+        enabled: true
+
+    - name: Disable SSH root login
+      ansible.builtin.lineinfile:
+        path: /etc/ssh/sshd_config
+        regexp: '^#?PermitRootLogin'
+        line: 'PermitRootLogin no'
+        backup: true
+      notify: Validate and reload SSH
+
+  handlers:
+    - name: Validate and reload SSH
+      ansible.builtin.command: sshd -t
+      changed_when: false
+      notify: Reload SSH
+
+    - name: Reload SSH
+      ansible.builtin.service:
+        name: "{{ ssh_service_name }}"
+        state: reloaded
